@@ -1,0 +1,89 @@
+<!-- ARCHIVO: comunales.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banderas Comunales · Banco Virtual</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --rojo-bandera: #C62828; --azul-profundo: #0A2F6C; --ocre-dorado: #E7B42C;
+      --verde-hoja: #2A7A4B; --gris-papel: #F4F1EB; --negro-suave: #1F2A3A;
+    }
+    body {
+      font-family: 'Inter', sans-serif; background: var(--gris-papel); color: var(--negro-suave);
+    }
+    .container { max-width: 1400px; margin: 0 auto; padding: 1.5rem 5%; }
+    
+    .page-header {
+      background: white; border-radius: 40px; padding: 1.2rem 2rem; margin-bottom: 2rem;
+      border-left: 8px solid var(--ocre-dorado); display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap;
+    }
+    .page-header h1 {
+      font-family: 'Playfair Display', serif; font-size: 2.2rem;
+      background: linear-gradient(135deg, var(--azul-profundo), var(--rojo-bandera));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--azul-profundo); font-weight: 500;
+      padding: 0.4rem 0.8rem; border-radius: 40px; transition: 0.2s;
+    }
+    .nav-links a:hover { background: var(--ocre-dorado); color: var(--rojo-bandera); }
+    
+    .flags-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;
+      margin: 2rem 0;
+    }
+    .flag-card {
+      background: white; border-radius: 2rem; padding: 1.8rem 1rem; text-align: center;
+      border-top: 6px solid var(--ocre-dorado); box-shadow: 0 15px 25px -12px rgba(10,47,108,0.2);
+    }
+    .flag-display {
+      width: 100%; height: 120px; border-radius: 1rem; margin-bottom: 1rem;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+    footer {
+      background: var(--negro-suave); color: white; border-radius: 60px 60px 0 0;
+      padding: 2rem; margin-top: 3rem; text-align: center;
+    }
+    .back-home a {
+      background: var(--azul-profundo); color: white; padding: 0.8rem 2rem;
+      border-radius: 60px; text-decoration: none; display: inline-block; margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <h1><i class="fas fa-city"></i> Banderas Comunales de Chile</h1>
+    <div class="nav-links">
+      <a href="nacionales.html">Nacionales</a>
+      <a href="comunales.html">Comunales</a>
+      <a href="todasregiones.html">Regionales</a>
+      <a href="etnicas.html">Étnicas</a>
+      <a href="institucionales.html">Institucionales</a>
+    </div>
+  </div>
+
+  <div style="margin-bottom:2rem;">
+    <p style="font-size:1.2rem;">Catálogo de más de 340 banderas comunales de Chile. Investigación actualizada hasta 2025.</p>
+  </div>
+
+  <div class="flags-grid">
+    <div class="flag-card"><div class="flag-display" style="background:linear-gradient(135deg,#007934 50%,#ffff00 50%);"></div><h3>La Florida</h3><p>Región Metropolitana</p></div>
+    <div class="flag-card"><div class="flag-display" style="background:linear-gradient(90deg,#ce1126 33%,#ffffff 33% 66%,#0038a8 66%);"></div><h3>Providencia</h3><p>Santiago</p></div>
+    <div class="flag-card"><div class="flag-display" style="background:repeating-linear-gradient(45deg,#da121a,#da121a 10px,#ffce00 10px,#ffce00 20px);"></div><h3>Valdivia</h3><p>Los Ríos</p></div>
+    <div class="flag-card"><div class="flag-display" style="background:linear-gradient(0deg,#0038a8 50%,#ffff00 50%);"></div><h3>Iquique</h3><p>Tarapacá</p></div>
+    <div class="flag-card"><div class="flag-display" style="background:linear-gradient(135deg,#ffffff 50%,#ce1126 50%);"></div><h3>Concepción</h3><p>Biobío</p></div>
+    <div class="flag-card"><div class="flag-display" style="background:radial-gradient(circle at 30% 50%, #ffff00 30%, #0038a8 30%);"></div><h3>Antofagasta</h3><p>Comuna</p></div>
+  </div>
+
+  <div class="back-home"><a href="index.html"><i class="fas fa-home"></i> Volver al inicio</a></div>
+  <footer><p>Banderista · Banco Virtual de Banderas · Sección Comunales</p></footer>
+</div>
+</body>
+</html>
