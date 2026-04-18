@@ -1,375 +1,1284 @@
-<!-- ARCHIVO PRINCIPAL: index.html (Banderista) -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Banderista · Portafolio profesional de vexilología</title>
-  <!-- Font Awesome 6 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Banderista · Steffan Giadach Axt | Vexilología, banderas de Chile y diseño</title>
+<meta name="description" content="Banco virtual de banderas regionales de Chile, publicaciones, portafolio y trayectoria del vexilólogo Steffan Giadach Axt. Conoce la ciencia de las banderas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-    :root {
-      --rojo-bandera: #C62828;
-      --azul-profundo: #0A2F6C;
-      --ocre-dorado: #E7B42C;
-      --verde-hoja: #2A7A4B;
-      --gris-papel: #F4F1EB;
-      --negro-suave: #1F2A3A;
-      --blanco-crema: #FFFCF7;
-      --sombra-carta: 0 20px 30px -12px rgba(10, 47, 108, 0.25);
-    }
+  /* Variables manteniendo la esencia original */
+  :root {
+    --rojo: #D52B1E;
+    --azul: #003F91;
+    --blanco: #FAFAFA;
+    --oscuro: #0D0D0D;
+    --gris: #6B6B6B;
+    --card-bg: #FFFFFF;
+    --border: #E0DDD6;
+    --bg-sec: #F6F5F1;
+    --oficial-bg: #EAF3DE;
+    --oficial-color: #2D6A2D;
+    --nooficial-bg: #FFF3CD;
+    --nooficial-color: #856404;
+    --naranja-banderista: #f5a623;
+    --naranja-oscuro: #e67e22;
+  }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--gris-papel);
-      color: var(--negro-suave);
-      line-height: 1.5;
-    }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--oscuro);
+    overflow-x: hidden;
+  }
 
-    .container {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 1.5rem 5%;
-      width: 100%;
-    }
+  /* ===== FONDO NARANJA CON SÍMBOLOS DE BANDERAS ===== */
+  .banderas-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
 
-    /* HEADER */
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      background: white;
-      border-radius: 40px;
-      padding: 1.2rem 2rem;
-      margin-bottom: 2.5rem;
-      box-shadow: 0 10px 25px -8px rgba(0,0,0,0.12);
-      border-left: 8px solid var(--ocre-dorado);
-      width: 100%;
-    }
+  .banderas-bg.active {
+    opacity: 0.06;
+  }
 
-    .logo-area {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-    }
+  .banderas-bg::before {
+    content: "🏁🚩🎌🏴🏳️🏴‍☠️🏳️‍🌈🇺🇳🇪🇺🏁🚩🎌🏴🏳️🏴‍☠️";
+    position: absolute;
+    font-size: 90px;
+    white-space: pre;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    line-height: 1.4;
+    letter-spacing: 12px;
+    text-align: center;
+  }
 
-    .flag-icon {
-      font-size: 3.5rem;
-      color: var(--rojo-bandera);
-      filter: drop-shadow(2px 4px 4px rgba(198,40,40,0.3));
-    }
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,250,250,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 62px;
+  }
 
-    .logo-text h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--azul-profundo), var(--rojo-bandera));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.1;
-    }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--oscuro);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
-    .logo-text p {
-      font-size: clamp(0.8rem, 3vw, 0.95rem);
-      color: #4f658d;
-      border-left: 4px solid var(--ocre-dorado);
-      padding-left: 1rem;
-    }
+  .nav-logo span {
+    color: var(--rojo);
+  }
 
-    /* Navegación */
+  .nav-links {
+    display: flex;
+    gap: 1.8rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gris);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: var(--naranja-oscuro);
+  }
+
+  .nav-cta {
+    padding: 8px 20px;
+    border-radius: 40px;
+    background: var(--oscuro);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .nav-cta:hover {
+    background: var(--naranja-oscuro);
+    transform: translateY(-2px);
+  }
+
+  /* HERO con fondo naranja */
+  .hero {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--naranja-banderista) 0%, var(--naranja-oscuro) 100%);
+  }
+
+  .hero-stripe {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+
+  .hero-stripe span {
+    flex: 1;
+    opacity: 0.08;
+  }
+
+  .hero-stripe span:nth-child(1) { background: var(--rojo); }
+  .hero-stripe span:nth-child(2) { background: #fff; }
+  .hero-stripe span:nth-child(3) { background: var(--azul); }
+
+  .hero-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 40px;
+    padding: 6px 20px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(4px);
+  }
+
+  .hero-pill::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rojo);
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+  }
+
+  .hero h1 {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    max-width: 780px;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: #FFE0A3;
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero p {
+    position: relative;
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.85);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  .hero-btns {
+    position: relative;
+    display: flex;
+    gap: 16px;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    padding: 12px 28px;
+    border-radius: 40px;
+    background: var(--oscuro);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--rojo);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+
+  .btn-secondary {
+    padding: 11px 28px;
+    border-radius: 40px;
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    border-color: #fff;
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-3px);
+  }
+
+  /* STATS mejorados */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .stat-item {
+    padding: 1.8rem 1rem;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .stat-item:hover {
+    background: var(--bg-sec);
+  }
+
+  .stat-item:last-child {
+    border-right: none;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--naranja-oscuro);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--gris);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* AUTOR SECTION */
+  .autor-section {
+    background: linear-gradient(to bottom, var(--bg-sec), #fff);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .autor-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .autor-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--naranja-banderista), var(--naranja-oscuro));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #fff;
+    font-weight: 700;
+    flex-shrink: 0;
+    border: 3px solid #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+  }
+
+  .autor-avatar:hover {
+    transform: scale(1.02);
+  }
+
+  .autor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--oscuro);
+  }
+
+  .autor-title {
+    font-size: 12px;
+    color: var(--naranja-oscuro);
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .autor-bio {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  .autor-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    padding: 5px 14px;
+    border-radius: 40px;
+    border: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--gris);
+    background: var(--card-bg);
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--naranja-oscuro);
+    color: var(--naranja-oscuro);
+  }
+
+  .autor-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .autor-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--gris);
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    background: var(--card-bg);
+    transition: all 0.2s;
+  }
+
+  .autor-link:hover {
+    border-color: var(--naranja-oscuro);
+    color: var(--naranja-oscuro);
+    transform: translateY(-2px);
+  }
+
+  .autor-link svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* PUBLICACIONES */
+  .pub-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--naranja-oscuro);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .section-title-lg {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .divider {
+    width: 50px;
+    height: 3px;
+    background: var(--naranja-oscuro);
+    border-radius: 3px;
+    margin-bottom: 2rem;
+  }
+
+  .pub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .pub-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.3rem 1.3rem;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .pub-card:hover {
+    box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+    border-color: var(--naranja-oscuro);
+  }
+
+  .pub-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .pub-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .pub-card p {
+    font-size: 12px;
+    color: var(--gris);
+    line-height: 1.6;
+  }
+
+  .pub-year {
+    font-size: 11px;
+    color: var(--naranja-oscuro);
+    font-weight: 600;
+    margin-top: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  /* GALERÍA REGIONAL */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 8px 20px;
+    border-radius: 40px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--gris);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--naranja-oscuro);
+    color: var(--naranja-oscuro);
+  }
+
+  .filter-btn.active {
+    background: var(--naranja-oscuro);
+    border-color: var(--naranja-oscuro);
+    color: #fff;
+  }
+
+  .legend {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+    padding: 14px 22px;
+    background: var(--bg-sec);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--gris);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: all 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    cursor: pointer;
+  }
+
+  .card.visible {
+    animation: reveal 0.5s ease forwards;
+  }
+
+  @keyframes reveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    border-color: var(--naranja-oscuro);
+  }
+
+  .flag-wrap {
+    height: 130px;
+    background: linear-gradient(135deg, #f8f7f3, #f0efe9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .flag-svg-container {
+    width: 170px;
+    height: 95px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+  }
+
+  .card:hover .flag-svg-container {
+    transform: scale(1.02);
+  }
+
+  .flag-svg-container svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .card-body {
+    padding: 14px 16px 18px;
+  }
+
+  .card-number {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--gris);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .card-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--oscuro);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .badge-oficial {
+    background: var(--oficial-bg);
+    color: var(--oficial-color);
+  }
+
+  .badge-oficial::before {
+    background: var(--oficial-color);
+  }
+
+  .badge-nooficial {
+    background: var(--nooficial-bg);
+    color: var(--nooficial-color);
+  }
+
+  .badge-nooficial::before {
+    background: var(--nooficial-color);
+  }
+
+  /* CTA BANCO */
+  .cta-section {
+    background: linear-gradient(135deg, var(--naranja-banderista), var(--naranja-oscuro));
+    padding: 3.5rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: "🏁🚩🎌🏴";
+    position: absolute;
+    font-size: 180px;
+    opacity: 0.06;
+    bottom: -40px;
+    right: -40px;
+    pointer-events: none;
+  }
+
+  .cta-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 10px;
+  }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .cta-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    max-width: 750px;
+    margin: 0 auto;
+  }
+
+  .cta-item {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 14px 12px;
+    text-align: center;
+    text-decoration: none;
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+
+  .cta-item:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.4);
+    transform: translateY(-3px);
+  }
+
+  .cta-item-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #0a0a0a;
+    color: rgba(255,255,255,0.55);
+    padding: 3rem 1.5rem;
+  }
+
+  .footer-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .footer-logo-txt {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .footer-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    max-width: 400px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 16px;
+    border-radius: 40px;
+    border: 1px solid rgba(255,255,255,0.15);
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .social-btn:hover {
+    border-color: var(--naranja-oscuro);
+    color: var(--naranja-oscuro);
+  }
+
+  .social-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+
+  .footer-right {
+    text-align: right;
+  }
+
+  .credit-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 13px;
+    color: #fff;
+    transition: all 0.2s;
+    margin-bottom: 10px;
+  }
+
+  .credit-box:hover {
+    background: rgba(225,48,108,0.15);
+    border-color: #E1306C;
+  }
+
+  .credit-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 6px;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* Botón flotante */
+  .floating-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--naranja-oscuro);
+    color: white;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s;
+    z-index: 99;
+  }
+
+  .floating-btn:hover {
+    transform: scale(1.1);
+    background: var(--rojo);
+  }
+
+  /* Modal para detalles */
+  .modal-detail {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-content-detail {
+    background: white;
+    max-width: 400px;
+    width: 90%;
+    border-radius: 24px;
+    padding: 28px;
+    text-align: center;
+    animation: modalPop 0.3s ease;
+  }
+
+  .modal-content-detail h3 {
+    color: var(--naranja-oscuro);
+    margin-bottom: 12px;
+  }
+
+  .modal-content-detail p {
+    color: #555;
+    margin-bottom: 20px;
+  }
+
+  .modal-close {
+    background: var(--naranja-oscuro);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 40px;
+    cursor: pointer;
+  }
+
+  @keyframes modalPop {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @media (max-width: 760px) {
+    nav {
+      padding: 0 1rem;
+    }
     .nav-links {
-      display: flex;
-      gap: clamp(0.5rem, 1.5vw, 1.5rem);
-      flex-wrap: wrap;
+      display: none;
+    }
+    .autor-inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .autor-avatar {
+      margin: 0 auto;
+    }
+    .autor-links, .autor-tags {
       justify-content: center;
     }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--azul-profundo);
-      font-weight: 500;
-      font-size: 0.95rem;
-      padding: 0.4rem 0.8rem;
-      border-radius: 40px;
-      transition: 0.2s;
-      white-space: nowrap;
+    .footer-inner {
+      grid-template-columns: 1fr;
     }
-
-    .nav-links a:hover {
-      background: var(--ocre-dorado);
-      color: var(--rojo-bandera);
+    .footer-right {
+      text-align: left;
     }
-
-    /* HERO */
-    .hero-banner {
-      background: linear-gradient(135deg, #ffffff, #eef3f9);
-      border-radius: 60px;
-      padding: clamp(2rem, 6vw, 4rem);
-      margin-bottom: 3rem;
-      border: 3px solid var(--ocre-dorado);
-      box-shadow: var(--sombra-carta);
+    .footer-bottom {
+      justify-content: center;
       text-align: center;
     }
-
-    .hero-banner h2 {
-      font-size: clamp(2.2rem, 7vw, 4rem);
-      font-family: 'Playfair Display', serif;
-      color: var(--azul-profundo);
+    .grid {
+      grid-template-columns: 1fr;
     }
-
-    .hero-banner h2 span {
-      background: var(--rojo-bandera);
-      color: white;
-      padding: 0.2rem 1.2rem;
-      border-radius: 80px;
-      display: inline-block;
-      font-size: 0.7em;
-    }
-
-    /* LIBRO DESTACADO */
-    .featured-book {
-      background: linear-gradient(135deg, #0A2F6C, #1b4c8c);
-      border-radius: 60px;
-      padding: clamp(2rem, 5vw, 3.5rem);
-      margin: 3.5rem 0;
-      color: white;
-      border: 4px solid var(--ocre-dorado);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .book-cover {
-      flex: 1;
-      min-width: 200px;
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(10px);
-      border-radius: 40px;
-      padding: 2rem;
-      text-align: center;
-      border: 2px dashed var(--ocre-dorado);
-    }
-
-    .book-cover i {
-      font-size: 7rem;
-      color: var(--ocre-dorado);
-    }
-
-    .book-info {
-      flex: 2;
-      min-width: 280px;
-    }
-
-    .book-info h3 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-family: 'Playfair Display', serif;
-    }
-
-    .btn-download {
-      background: var(--ocre-dorado);
-      color: var(--azul-profundo);
-      border: none;
-      padding: 1.2rem 3rem;
-      border-radius: 60px;
-      font-size: 1.4rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 1rem;
-      border: 3px solid white;
-      text-decoration: none;
-      margin-top: 1rem;
-    }
-
-    /* BANCO VIRTUAL (enlace a todasregiones.html) */
-    .bank-link-section {
-      background: white;
-      border-radius: 3rem;
-      padding: 2rem;
-      margin: 2rem 0;
-      text-align: center;
-    }
-
-    .btn-regiones {
-      display: inline-block;
-      background: var(--azul-profundo);
-      color: white;
-      font-size: 1.5rem;
-      padding: 1rem 3rem;
-      border-radius: 60px;
-      text-decoration: none;
-      font-weight: 600;
-      border: 3px solid var(--ocre-dorado);
-      margin: 1rem 0;
-    }
-
-    .btn-regiones i {
-      margin-right: 0.8rem;
-    }
-
-    /* FOOTER */
-    footer {
-      background: var(--negro-suave);
-      color: #e0e7f0;
-      border-radius: 60px 60px 0 0;
-      padding: 3rem 5%;
-      margin-top: 4rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    .footer-credits a {
-      color: var(--ocre-dorado);
-      text-decoration: none;
-    }
-
-    .social-links i {
-      font-size: 2rem;
-      margin: 0 0.5rem;
-      color: var(--ocre-dorado);
-      background: #1f3f60;
-      padding: 0.7rem;
-      border-radius: 50%;
-      cursor: pointer;
-    }
-
-    #download-message {
-      display: none;
-      background: #2A7A4B;
-      color: white;
-      padding: 1rem;
-      border-radius: 60px;
-      text-align: center;
-      margin: 1rem 0;
-    }
-  </style>
+  }
+</style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div class="logo-area">
-      <i class="fas fa-flag flag-icon"></i>
-      <div class="logo-text">
-        <h1>Banderista</h1>
-        <p>vexilología · archivo · investigaciones</p>
+
+<!-- Fondo naranja con símbolos de banderas (se activa con scroll) -->
+<div class="banderas-bg" id="banderasBg"></div>
+
+<nav>
+  <a class="nav-logo" href="#">🏁 Bander<span>ista</span></a>
+  <ul class="nav-links">
+    <li><a href="#galeria">Regiones</a></li>
+    <li><a href="#publicaciones">Publicaciones</a></li>
+    <li><a href="portafolio.html" target="_blank">Portafolio</a></li>
+    <li><a href="trayectoria.html" target="_blank">Trayectoria</a></li>
+    <li><a href="banco-virtual.html" target="_blank">Banco Virtual</a></li>
+  </ul>
+  <a class="nav-cta" href="https://banderista.gumroad.com/" target="_blank">📚 Tienda</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-stripe"><span></span><span></span><span></span></div>
+  <div class="hero-pill">Banco Virtual de Banderas · Vexilología Chile</div>
+  <h1>Banderas <em>Regionales</em><br>de Chile</h1>
+  <p>Colección completa de las banderas oficiales y representativas de las 16 regiones de la República de Chile, ordenadas de norte a sur.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#galeria">🎨 Ver galería</a>
+    <a class="btn-secondary" href="https://sites.google.com/view/vexilologia/inicio" target="_blank">🌐 Sitio oficial</a>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat-item"><div class="stat-num">16</div><div class="stat-label">Regiones</div></div>
+  <div class="stat-item"><div class="stat-num">9</div><div class="stat-label">Con bandera oficial</div></div>
+  <div class="stat-item"><div class="stat-num">7</div><div class="stat-label">Sin bandera oficial</div></div>
+</div>
+
+<section class="autor-section">
+  <div class="autor-inner">
+    <div class="autor-avatar">SG</div>
+    <div>
+      <div class="autor-name">Steffan Giadach Axt</div>
+      <div class="autor-title">Vexilólogo &amp; Heraldista · Presidente CONAVEX</div>
+      <p class="autor-bio">Especialista en el estudio y diseño de banderas. Presidente y fundador de la Corporación Nacional de Vexilología de Chile (CONAVEX), fundada en 2017. Docente de Ciencias Sociales e investigador con participación en congresos nacionales e internacionales. Autor de <em>Bandra</em> (2018) y <em>Vexilología de Chile</em> (2024), entre otras publicaciones dedicadas a la ciencia de las banderas.</p>
+      <div class="autor-tags">
+        <span class="tag">Vexilología</span>
+        <span class="tag">Heraldística</span>
+        <span class="tag">Diseño de banderas</span>
+        <span class="tag">CONAVEX</span>
+        <span class="tag">Historia</span>
+        <span class="tag">Docente</span>
+      </div>
+      <div class="autor-links">
+        <a class="autor-link" href="https://www.instagram.com/el.banderista/" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg>
+          Instagram
+        </a>
+        <a class="autor-link" href="https://www.facebook.com/banderista" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <a class="autor-link" href="https://open.spotify.com/show/2INuhUjz6nLiV969u82iZF" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          Podcast
+        </a>
+        <a class="autor-link" href="mailto:banderista2020@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contacto
+        </a>
       </div>
     </div>
-    <div class="nav-links">
-      <a href="#inicio">Inicio</a>
-      <a href="#tienda">Tienda</a>
-      <a href="#portafolio">Portafolio</a>
-      <a href="#publicaciones">Publicaciones</a>
-      <a href="#trayectoria">Trayectoria</a>
-      <!-- Enlace al BANCO VIRTUAL (redirige a todasregiones.html) -->
-      <a href="todasregiones.html" target="_blank">Banco Virtual</a>
-    </div>
-  </header>
+  </div>
+</section>
 
-  <section id="inicio">
-    <div class="hero-banner">
-      <h2><span>Especialista en</span> Banderas de Chile</h2>
-      <p>Banco virtual más completo · 12 años de investigación · 8 libros publicados</p>
-      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-        <span style="background:var(--azul-profundo); color:white; padding:0.5rem 1.5rem; border-radius:60px;">+1500 banderas</span>
-        <span style="background:var(--rojo-bandera); color:white; padding:0.5rem 1.5rem; border-radius:60px;">94 entrevistas</span>
+<div style="border-bottom:1px solid var(--border)" id="publicaciones">
+  <div class="pub-section">
+    <div class="section-label">Obras publicadas</div>
+    <div class="section-title-lg">Publicaciones destacadas</div>
+    <div class="divider"></div>
+    <div class="pub-grid">
+      <div class="pub-card" onclick="mostrarLibro('Vexilología de Chile', 'Visión completa del estudio de banderas en Chile: regionales, comunales e institucionales. 285 páginas a color.', '2024 · Lulu Press')">
+        <div class="pub-icon">📖</div>
+        <h3>Vexilología de Chile</h3>
+        <p>Visión completa del estudio de banderas en Chile: regionales, comunales e institucionales.</p>
+        <div class="pub-year">2024 · Lulu Press</div>
+      </div>
+      <div class="pub-card" onclick="mostrarLibro('Banderas Étnicas de Chile', 'Recorre de norte a sur las banderas de los pueblos originarios: Aymara, Mapuche, Selk\'nam, Kawésqar y más.', '2023 · Lulu Press')">
+        <div class="pub-icon">🏳️</div>
+        <h3>Banderas Étnicas de Chile</h3>
+        <p>Recorre de norte a sur las banderas de los pueblos originarios.</p>
+        <div class="pub-year">2023 · Lulu Press</div>
+      </div>
+      <div class="pub-card" onclick="mostrarLibro('Bandra', 'El primer libro íntegramente dedicado a la vexilología en Chile. Más de 160 páginas sobre la ciencia de las banderas.', '2018')">
+        <div class="pub-icon">🌎</div>
+        <h3>Bandra</h3>
+        <p>El primer libro íntegramente dedicado a la vexilología en Chile.</p>
+        <div class="pub-year">2018</div>
+      </div>
+      <div class="pub-card" onclick="mostrarLibro('Podcast Banderista', 'Episodios sobre el acontecer vexilológico nacional e internacional: banderas, cambios de diseño, historia y más.', '2021–2022 · Spotify')">
+        <div class="pub-icon">🎙️</div>
+        <h3>Podcast Banderista</h3>
+        <p>Episodios sobre el acontecer vexilológico nacional e internacional.</p>
+        <div class="pub-year">2021–2022 · Spotify</div>
       </div>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- LIBRO DESTACADO -->
-  <div class="featured-book" id="libro-destacado">
-    <div class="book-cover">
-      <i class="fas fa-book-open"></i>
-      <p style="margin-top:1rem;">PDF descargable</p>
+<main class="main" id="galeria">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Banco Virtual de Banderas</div>
+      <div class="section-title-lg">Galería regional</div>
+      <div class="divider"></div>
     </div>
-    <div class="book-info">
-      <span style="background:var(--ocre-dorado); color:var(--azul-profundo); padding:0.3rem 1.5rem; border-radius:60px; font-weight:700;">NOVEDAD 2025 · MI OBRA MÁS RECIENTE</span>
-      <h3>BANDERAS CHILENAS 2025-2026</h3>
-      <p style="font-size:1.3rem; margin:1rem 0;">Edición actualizada: todas las banderas regionales, comunales, pueblos originarios y pabellones históricos de Chile.</p>
-      <a href="#" id="downloadBtn" class="btn-download"><i class="fas fa-download"></i> DESCARGAR PDF GRATIS</a>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filter('all',this)">Todas (16)</button>
+      <button class="filter-btn" onclick="filter('oficial',this)">Oficiales (9)</button>
+      <button class="filter-btn" onclick="filter('nooficial',this)">Sin oficial (7)</button>
     </div>
   </div>
-  <div id="download-message"><i class="fas fa-check-circle"></i> Descarga iniciada: BANDERAS_CHILENAS_2025_2026.pdf (simulación)</div>
-
-  <!-- SECCIÓN DE ENLACE DIRECTO A BANDERAS REGIONALES (ABRE EN NUEVA PESTAÑA) -->
-  <div class="bank-link-section">
-    <h3 style="font-size:2rem; color:var(--azul-profundo); margin-bottom:1rem;"><i class="fas fa-map-marked-alt" style="color:var(--rojo-bandera);"></i> Banco Virtual de Banderas</h3>
-    <p style="font-size:1.3rem; margin-bottom:1.5rem;">Accede al catálogo completo de banderas regionales, comunales, étnicas y nacionales.</p>
-    <a href="todasregiones.html" target="_blank" class="btn-regiones"><i class="fas fa-external-link-alt"></i> VER BANDERAS REGIONALES DE CHILE (nueva pestaña)</a>
-    <p style="margin-top:1rem;"><i class="fas fa-arrow-right"></i> También disponible: <a href="todasregiones.html#comunales" target="_blank" style="color:var(--rojo-bandera);">Comunales</a> · <a href="todasregiones.html#etnicas" target="_blank" style="color:var(--rojo-bandera);">Étnicas</a> · <a href="todasregiones.html#nacionales" target="_blank" style="color:var(--rojo-bandera);">Nacionales</a></p>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#2D6A2D"></div>Bandera oficial con decreto vigente</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#856404"></div>Sin bandera oficial reconocida</div>
   </div>
+  <div class="grid" id="grid"></div>
+</main>
 
-  <!-- PORTAFOLIO (resumen) -->
-  <section id="portafolio">
-    <h3 style="font-size:2rem; margin-bottom:1rem;">Portafolio destacado</h3>
-    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-      <div style="background:white; border-radius:2rem; padding:1rem;">Bandera Regional de Arica</div>
-      <div style="background:white; border-radius:2rem; padding:1rem;">Bandera Mapuche</div>
+<section class="cta-section">
+  <div class="cta-label">Explorar más</div>
+  <div class="cta-title">Banco Virtual de Banderas</div>
+  <div class="cta-sub">Más allá de las regiones, el sitio cuenta con colecciones de banderas nacionales, comunales, étnicas e institucionales.</div>
+  <div class="cta-grid">
+    <a class="cta-item" href="https://sites.google.com/view/vexilologia/banco-virtual-de-banderas/banderas-nacionales" target="_blank"><div class="cta-item-icon">🌐</div>Banderas nacionales</a>
+    <a class="cta-item" href="https://sites.google.com/view/vexilologia/banco-virtual-de-banderas/banderas-comunales-de-chile" target="_blank"><div class="cta-item-icon">🏘️</div>Banderas comunales</a>
+    <a class="cta-item" href="https://sites.google.com/view/vexilologia/banco-virtual-de-banderas/banderas-%C3%A9tnicas" target="_blank"><div class="cta-item-icon">🪶</div>Banderas étnicas</a>
+    <a class="cta-item" href="https://sites.google.com/view/vexilologia/banco-virtual-de-banderas/banderas-institucionales" target="_blank"><div class="cta-item-icon">🏛️</div>Banderas institucionales</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo-txt">🏁 Banderista</div>
+      <p class="footer-desc">Estudio y diseño de banderas por Steffan Giadach Axt — Vexilólogo, heraldista y presidente de la Corporación Nacional de Vexilología de Chile (CONAVEX).</p>
+      <div class="footer-social">
+        <a class="social-btn" href="https://www.instagram.com/el.banderista/" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg>
+          Instagram
+        </a>
+        <a class="social-btn" href="https://www.facebook.com/banderista" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <a class="social-btn" href="https://open.spotify.com/show/2INuhUjz6nLiV969u82iZF" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          Podcast
+        </a>
+        <a class="social-btn" href="mailto:banderista2020@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email
+        </a>
+      </div>
     </div>
-  </section>
-
-  <!-- PUBLICACIONES -->
-  <section id="publicaciones">
-    <h3 style="font-size:2rem; margin:2rem 0 1rem;">Publicaciones</h3>
-    <div style="background:white; border-radius:2rem; padding:1.5rem;">Libros: BANDERAS CHILENAS 2025-2026 (destacado) · Boletines SEV · Atlas comunal</div>
-  </section>
-
-  <!-- TRAYECTORIA -->
-  <section id="trayectoria">
-    <h3 style="font-size:2rem; margin:2rem 0 1rem;">Trayectoria</h3>
-    <div style="background:white; border-radius:2rem; padding:1.5rem;">12 años de investigación · 8 libros · +50 entrevistas</div>
-  </section>
-
-  <!-- TIENDA -->
-  <section id="tienda">
-    <h3 style="font-size:2rem; margin:2rem 0 1rem;">Tienda</h3>
-    <div style="background:white; border-radius:2rem; padding:1.5rem;">Próximamente: pósters y libros firmados</div>
-  </section>
-
-  <footer>
-    <div class="footer-credits">
-      <p><i class="fas fa-flag" style="color:var(--ocre-dorado);"></i> <strong>Banderista · portafolio profesional</strong><br>
-      Basado en <a href="https://sites.google.com/view/vexilologia/inicio" target="_blank">Banderista (original)</a> e Instagram @el.banderista.<br>
-      Libro destacado: BANDERAS CHILENAS 2025-2026 © 2025</p>
+    <div class="footer-right">
+      <div class="credit-label">Diseño web por</div>
+      <a class="credit-box" href="https://www.instagram.com/ju4n_rpf.cll" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#E1306C"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg>
+        @ju4n_rpf.cll
+      </a>
     </div>
-    <div class="social-links">
-      <i class="fab fa-instagram" onclick="window.open('https://instagram.com/el.banderista','_blank')"></i>
-      <i class="fab fa-youtube"></i>
-      <i class="fab fa-linkedin"></i>
-      <i class="fas fa-download" style="cursor:pointer;" onclick="simularDescarga()" title="Descargar libro"></i>
-    </div>
-  </footer>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Banderista · Steffan Giadach Axt · Todos los derechos reservados</span>
+    <span>CONAVEX · Corporación Nacional de Vexilología de Chile</span>
+  </div>
+</footer>
+
+<a href="#" class="floating-btn" id="floatingBtn">🏁</a>
+
+<!-- Modal para detalles de libros -->
+<div id="libroModal" class="modal-detail">
+  <div class="modal-content-detail">
+    <h3 id="modalTituloLibro"></h3>
+    <p id="modalDescripcionLibro"></p>
+    <p id="modalAnioLibro" style="color:var(--naranja-oscuro); font-weight:bold;"></p>
+    <button class="modal-close" onclick="cerrarModalLibro()">Cerrar</button>
+  </div>
 </div>
 
 <script>
-  function simularDescarga() {
-    const msg = document.getElementById('download-message');
-    msg.style.display = 'block';
-    setTimeout(() => { msg.style.display = 'none'; }, 4000);
-    const link = document.createElement('a');
-    link.href = '#';
-    link.download = 'BANDERAS_CHILENAS_2025_2026.pdf';
-    link.click();
-  }
-  document.getElementById('downloadBtn').addEventListener('click', function(e) {
-    e.preventDefault();
-    simularDescarga();
+// Datos de regiones (banderas SVG)
+const regions = [
+  { name:"Región de Arica y Parinacota", number:"XV", oficial:true, year:"2010",
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c15"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c15)"><rect width="3" height="2" fill="#1A4A9B"/><rect y="1.35" width="3" height="0.65" fill="#8B0000"/><circle cx="1.5" cy="0.8" r="0.32" fill="#fff" opacity="0.92"/><polygon points="1.5,0.46 1.59,0.72 1.87,0.72 1.64,0.89 1.73,1.15 1.5,0.98 1.27,1.15 1.36,0.89 1.13,0.72 1.41,0.72" fill="#1A4A9B"/></g></svg>`},
+  { name:"Región de Tarapacá", number:"I", oficial:false, year:null,
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c1"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c1)"><rect width="3" height="2" fill="#1A4A9B"/><rect width="1.1" height="2" fill="#C8941A"/><rect width="3" height="0.08" fill="#D52B1E"/><rect y="1.92" width="3" height="0.08" fill="#D52B1E"/><polygon points="1.1,0 1.1,2 2.2,1" fill="#fff" opacity="0.9"/></g></svg>`},
+  { name:"Región de Antofagasta", number:"II", oficial:true, year:"2012",
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c2"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c2)"><rect width="3" height="2" fill="#1A4A9B"/><rect y="0" width="3" height="0.5" fill="#D52B1E"/><rect y="1.5" width="3" height="0.5" fill="#C8941A"/><circle cx="1.5" cy="1" r="0.3" fill="#fff"/><polygon points="1.5,0.62 1.6,0.91 1.91,0.91 1.67,1.09 1.76,1.38 1.5,1.2 1.24,1.38 1.33,1.09 1.09,0.91 1.4,0.91" fill="#1A4A9B"/></g></svg>`},
+  { name:"Región de Atacama", number:"III", oficial:true, year:"1996",
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c3"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c3)"><rect width="3" height="2" fill="#D52B1E"/><rect y="0.67" width="3" height="0.66" fill="#fff"/><rect y="1.33" width="3" height="0.67" fill="#1A4A9B"/><polygon points="0,0 1.2,1 0,2" fill="#C8941A" opacity="0.9"/><circle cx="0.45" cy="1" r="0.18" fill="#fff"/></g></svg>`},
+  { name:"Región de Coquimbo", number:"IV", oficial:true, year:"2009",
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c4"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c4)"><rect width="1.5" height="2" fill="#1A4A9B"/><rect x="1.5" width="1.5" height="2" fill="#D52B1E"/><rect y="0.85" width="3" height="0.3" fill="#fff"/><circle cx="1.5" cy="1" r="0.3" fill="#fff"/><polygon points="1.5,0.62 1.6,0.91 1.91,0.91 1.67,1.09 1.76,1.38 1.5,1.2 1.24,1.38 1.33,1.09 1.09,0.91 1.4,0.91" fill="#C8941A"/></g></svg>`},
+  { name:"Región de Valparaíso", number:"V", oficial:true, year:"1999",
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c5"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c5)"><rect width="3" height="2" fill="#1A4A9B"/><rect y="0" width="3" height="0.45" fill="#2D6A2D"/><rect y="1.55" width="3" height="0.45" fill="#D52B1E"/><rect y="0.45" width="3" height="1.1" fill="#1A4A9B"/><circle cx="1.5" cy="1" r="0.33" fill="#fff"/><text x="1.5" y="1.09" text-anchor="middle" font-size="0.38" fill="#1A4A9B" font-family="Georgia,serif" font-weight="bold">V</text></g></svg>`},
+  { name:"Región Metropolitana de Santiago", number:"RM", oficial:false, year:null,
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="crm"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#crm)"><rect width="3" height="0.67" fill="#1A4A9B"/><rect y="0.67" width="3" height="0.66" fill="#fff"/><rect y="1.33" width="3" height="0.67" fill="#D52B1E"/><circle cx="0.6" cy="1" r="0.28" fill="#1A4A9B" stroke="#C8941A" stroke-width="0.06"/><text x="0.6" y="1.07" text-anchor="middle" font-size="0.22" fill="#fff" font-family="sans-serif" font-weight="bold">RM</text></g></svg>`},
+  { name:"Región del Lib. Gral. Bernardo O'Higgins", number:"VI", oficial:false, year:null,
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c6"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c6)"><rect width="3" height="2" fill="#D52B1E"/><rect x="2.1" width="0.9" height="2" fill="#1A4A9B"/><polygon points="0,0 0,2 1.9,1" fill="#fff" opacity="0.88"/><rect x="0" y="0.92" width="1.9" height="0.16" fill="#C8941A"/></g></svg>`},
+  { name:"Región del Maule", number:"VII", oficial:false, year:null,
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c7"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c7)"><rect width="3" height="2" fill="#2D6A2D"/><rect y="0.55" width="3" height="0.9" fill="#1A4A9B"/><rect y="0.55" width="3" height="0.09" fill="#C8941A"/><rect y="1.36" width="3" height="0.09" fill="#C8941A"/><polygon points="1.5,0.65 1.78,1.3 1.5,1.15 1.22,1.3" fill="#fff"/><polygon points="1.5,0.62 1.53,0.72 1.63,0.72 1.55,0.78 1.58,0.88 1.5,0.82 1.42,0.88 1.45,0.78 1.37,0.72 1.47,0.72" fill="#C8941A"/></g></svg>`},
+  { name:"Región de Ñuble", number:"XVI", oficial:false, year:null,
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c16"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c16)"><rect width="3" height="2" fill="#D52B1E"/><rect y="0.67" width="3" height="0.66" fill="#fff"/><rect y="1.33" width="3" height="0.67" fill="#2D6A2D"/><circle cx="0.65" cy="1" r="0.28" fill="#D52B1E" stroke="#fff" stroke-width="0.05"/><circle cx="0.65" cy="1" r="0.12" fill="#fff"/></g></svg>`},
+  { name:"Región del Biobío", number:"VIII", oficial:true, year:"2017",
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c8"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c8)"><rect width="3" height="2" fill="#1A4A9B"/><rect y="1.3" width="3" height="0.7" fill="#2D6A2D"/><polygon points="0,0 1.1,1 0,2" fill="#D52B1E"/><circle cx="0.42" cy="1" r="0.22" fill="#C8941A"/><circle cx="0.42" cy="1" r="0.1" fill="#1A4A9B"/></g></svg>`},
+  { name:"Región de La Araucanía", number:"IX", oficial:true, year:"2003",
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c9"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c9)"><rect width="3" height="2" fill="#1A4A9B"/><rect width="3" height="1" fill="#D52B1E"/><polygon points="0,0 0,2 1.5,1" fill="#fff" opacity="0.92"/><circle cx="0.55" cy="1" r="0.2" fill="#C8941A"/><circle cx="0.55" cy="1" r="0.08" fill="#D52B1E"/></g></svg>`},
+  { name:"Región de Los Ríos", number:"XIV", oficial:true, year:"2008",
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c14"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c14)"><rect width="3" height="2" fill="#2D6A2D"/><rect y="0" width="3" height="0.6" fill="#1A4A9B"/><polygon points="0,0 0,2 1.5,1" fill="#fff" opacity="0.9"/><path d="M 0.7 1.55 Q 1.5 1.2 2.3 1.55" stroke="#1A4A9B" stroke-width="0.08" fill="none"/><path d="M 0.9 1.72 Q 1.5 1.4 2.1 1.72" stroke="#1A4A9B" stroke-width="0.06" fill="none" opacity="0.6"/></g></svg>`},
+  { name:"Región de Los Lagos", number:"X", oficial:true, year:"2013",
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c10"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c10)"><rect width="3" height="2" fill="#1A4A9B"/><rect y="1.4" width="3" height="0.6" fill="#2D6A2D"/><ellipse cx="1.5" cy="0.85" rx="0.5" ry="0.3" fill="#fff" opacity="0.88"/><path d="M 0.7 1.3 Q 1.5 0.95 2.3 1.3" stroke="#fff" stroke-width="0.07" fill="none"/></g></svg>`},
+  { name:"Región de Aysén del Gral. C. Ibáñez del Campo", number:"XI", oficial:true, year:"1995",
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c11"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c11)"><rect width="1.5" height="2" fill="#1A4A9B"/><rect x="1.5" width="1.5" height="2" fill="#2D6A2D"/><rect y="0.9" width="3" height="0.2" fill="#fff"/><polygon points="0,0 1.5,0 0.75,0.88" fill="#D52B1E" opacity="0.9"/></g></svg>`},
+  { name:"Región de Magallanes y la Antártica Chilena", number:"XII", oficial:true, year:"1996",
+    flag:`<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="c12"><rect width="3" height="2"/></clipPath></defs><g clip-path="url(#c12)"><rect width="3" height="2" fill="#1A4A9B"/><rect y="0" width="3" height="0.45" fill="#D52B1E"/><rect y="1.55" width="3" height="0.45" fill="#D52B1E"/><rect x="0" y="0" width="0.85" height="2" fill="#fff"/><polygon points="0.42,0.38 0.55,0.78 0.95,0.78 0.63,1.02 0.75,1.42 0.42,1.18 0.09,1.42 0.21,1.02 -0.11,0.78 0.29,0.78" fill="#D52B1E"/></g></svg>`}
+];
+
+// Filtros y galería
+function buildGrid(filterType) {
+  const grid = document.getElementById('grid');
+  const list = filterType === 'all' ? regions
+    : filterType === 'oficial' ? regions.filter(r => r.oficial)
+    : regions.filter(r => !r.oficial);
+  grid.innerHTML = list.map((r, i) => `
+    <div class="card" style="animation-delay:${i * 40}ms" onclick="mostrarRegion('${r.name}', ${r.oficial}, '${r.year || 'No oficial'}')">
+      <div class="flag-wrap"><div class="flag-svg-container">${r.flag}</div></div>
+      <div class="card-body">
+        <div class="card-number">Región ${r.number}</div>
+        <div class="card-name">${r.name}</div>
+        <span class="badge ${r.oficial ? 'badge-oficial' : 'badge-nooficial'}">
+          ${r.oficial ? 'Oficial · ' + r.year : 'Sin bandera oficial'}
+        </span>
+      </div>
+    </div>
+  `).join('');
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.card').forEach(c => c.classList.add('visible'));
   });
+}
+
+function filter(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildGrid(type);
+}
+
+// Funciones modales
+function mostrarRegion(nombre, oficial, year) {
+  const estado = oficial ? `Bandera oficial · Decreto ${year}` : 'Sin bandera oficial reconocida';
+  alert(`🏁 ${nombre}\n${estado}\n\nEn el Banco Virtual podrás ver más detalles históricos y simbología.`);
+}
+
+function mostrarLibro(titulo, descripcion, anio) {
+  document.getElementById('modalTituloLibro').innerText = titulo;
+  document.getElementById('modalDescripcionLibro').innerText = descripcion;
+  document.getElementById('modalAnioLibro').innerText = anio;
+  document.getElementById('libroModal').style.display = 'flex';
+}
+
+function cerrarModalLibro() {
+  document.getElementById('libroModal').style.display = 'none';
+}
+
+// Cerrar modal al hacer clic fuera
+window.onclick = function(event) {
+  const modal = document.getElementById('libroModal');
+  if (event.target === modal) {
+    modal.style.display = 'none';
+  }
+}
+
+// Fondo de banderas al hacer scroll
+window.addEventListener('scroll', () => {
+  const bg = document.getElementById('banderasBg');
+  if (window.scrollY > 300) {
+    bg.classList.add('active');
+  } else {
+    bg.classList.remove('active');
+  }
+});
+
+// Botón flotante suave
+document.getElementById('floatingBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Inicializar
+buildGrid('all');
 </script>
 </body>
 </html>
